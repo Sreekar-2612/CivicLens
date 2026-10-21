@@ -181,7 +181,7 @@ export function HomePage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
 
             {/* Active Projects */}
-            <div className="bg-white/95 backdrop-blur-xs border border-[#e2c09c]/60 hover:border-[#11e852] rounded-2xl p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+            <Link to="/projects?status=in_progress" className="no-underline text-inherit block bg-white/95 backdrop-blur-xs border border-[#e2c09c]/60 hover:border-[#11e852] rounded-2xl p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold text-[#536267] uppercase tracking-wider">
                   Active Works
@@ -199,10 +199,10 @@ export function HomePage() {
               <p className="text-[10px] text-[#536267] mt-1.5 border-t border-[#e2c09c]/30 pt-1.5">
                 Under municipal execution
               </p>
-            </div>
+            </Link>
 
             {/* Delayed Projects */}
-            <div className="bg-white/95 backdrop-blur-xs border border-[#e2c09c]/60 hover:border-[#ff0000] rounded-2xl p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+            <Link to="/projects?status=delayed" className="no-underline text-inherit block bg-white/95 backdrop-blur-xs border border-[#e2c09c]/60 hover:border-[#ff0000] rounded-2xl p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold text-[#536267] uppercase tracking-wider">
                   Delayed
@@ -220,10 +220,10 @@ export function HomePage() {
               <p className="text-[10px] text-[#536267] mt-1.5 border-t border-[#e2c09c]/30 pt-1.5">
                 Past locked baseline date
               </p>
-            </div>
+            </Link>
 
-            {/* Coordination Alerts */}
-            <div className="bg-white/95 backdrop-blur-xs border border-[#e2c09c]/60 hover:border-[#ff0000] rounded-2xl p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+            {/* Coordination Alerts -> Corridor Timelines */}
+            <Link to="/roads" className="no-underline text-inherit block bg-white/95 backdrop-blur-xs border border-[#e2c09c]/60 hover:border-[#ff0000] rounded-2xl p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group" title="Open Corridor Timelines">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold text-[#536267] uppercase tracking-wider">
                   Clash Alerts
@@ -241,10 +241,10 @@ export function HomePage() {
               <p className="text-[10px] text-[#536267] mt-1.5 border-t border-[#e2c09c]/30 pt-1.5">
                 Cross-agency digging clashes
               </p>
-            </div>
+            </Link>
 
             {/* Completed Projects */}
-            <div className="bg-white/95 backdrop-blur-xs border border-[#e2c09c]/60 hover:border-[#11e852] rounded-2xl p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
+            <Link to="/projects?status=completed" className="no-underline text-inherit block bg-white/95 backdrop-blur-xs border border-[#e2c09c]/60 hover:border-[#11e852] rounded-2xl p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold text-[#536267] uppercase tracking-wider">
                   Delivered
@@ -262,7 +262,7 @@ export function HomePage() {
               <p className="text-[10px] text-[#536267] mt-1.5 border-t border-[#e2c09c]/30 pt-1.5">
                 Engineering audits closed
               </p>
-            </div>
+            </Link>
           </div>
         </section>
       )}

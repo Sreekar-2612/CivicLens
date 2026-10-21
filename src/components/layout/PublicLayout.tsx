@@ -11,7 +11,6 @@ const navItems = [
   { to: '/scorecard', label: 'Scorecard', icon: BarChart3 },
   { to: '/report', label: 'Report Issue', icon: FileText },
   { to: '/reports/track', label: 'Track Report', icon: Search },
-  { to: '/assistant', label: 'AI Assistant', icon: Sparkles },
 ]
 
 export function PublicLayout() {
@@ -31,61 +30,59 @@ export function PublicLayout() {
       {/* Header with 3px warm champagne bottom border */}
       <header className="bg-white/95 backdrop-blur-md border-b-3 border-[#e2c09c] sticky top-0 z-50 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-16 gap-4">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2.5 text-[#021217] no-underline hover:text-[#021217]">
-              <div className="w-9 h-9 rounded-xl bg-[#021217] border border-[#e2c09c] flex items-center justify-center shadow-xs">
+            <Link to="/" className="flex items-center gap-2.5 text-[#021217] no-underline hover:text-[#021217] shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#021217] border border-[#e2c09c] flex items-center justify-center shadow-xs shrink-0">
                 <Shield className="w-5 h-5 text-[#e2c09c]" />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-['Plus_Jakarta_Sans'] font-extrabold text-lg tracking-tight text-[#021217]">
-                    QuickSort
-                  </span>
-                </div>
-                <span className="hidden sm:inline text-xs text-[#536267] font-medium">
+              <div className="flex flex-col justify-center">
+                <span className="font-['Plus_Jakarta_Sans'] font-extrabold text-lg tracking-tight text-[#021217] leading-none">
+                  QuickSort
+                </span>
+                <span className="hidden xl:inline text-[11px] text-[#536267] font-medium leading-none mt-1 whitespace-nowrap">
                   Public Works Transparency &amp; Coordination
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1.5">
+            <nav className="hidden md:flex items-center gap-1.5 lg:gap-2 shrink-0">
               {navItems.map(item => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors no-underline ${isActive
+                    `inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors no-underline leading-none ${isActive
                       ? 'bg-[#e2c09c]/35 text-[#021217] border border-[#e2c09c] font-bold shadow-2xs'
-                      : 'text-[#536267] hover:text-[#021217] hover:bg-[#f1f3d8]/60'
+                      : 'text-[#536267] hover:text-[#021217] hover:bg-[#f1f3d8]/60 border border-transparent'
                     }`
                   }
                 >
-                  <item.icon className="w-3.5 h-3.5" />
-                  {item.label}
+                  <item.icon className="w-3.5 h-3.5 shrink-0 text-[#088c2e]" />
+                  <span>{item.label}</span>
                 </NavLink>
               ))}
 
-              <div className="w-px h-5 bg-[#e2c09c]/40 mx-2" />
+              <div className="w-px h-5 bg-[#e2c09c]/40 mx-1 shrink-0" />
 
               <Link
                 to={workspacePath}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#021217] bg-[#f1f3d8]/80 hover:bg-[#e2c09c]/30 hover:text-[#021217] border border-[#e2c09c]/60 transition-colors no-underline shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap text-[#021217] bg-[#f1f3d8]/80 hover:bg-[#e2c09c]/30 hover:text-[#021217] border border-[#e2c09c]/60 transition-colors no-underline shadow-2xs leading-none shrink-0"
               >
-                <Building2 className="w-3.5 h-3.5 text-[#021217]" />
+                <Building2 className="w-3.5 h-3.5 text-[#021217] shrink-0" />
                 <span>{workspaceLabel}</span>
               </Link>
 
               {user && !user.isDemoUser ? (
-                <div className="flex items-center gap-2 border-l border-[#e2c09c]/40 pl-2 ml-1">
-                  <div className="flex items-center gap-1.5 bg-white border border-[#e2c09c]/60 px-2.5 py-1 rounded-lg">
-                    <User className="w-3.5 h-3.5 text-[#088c2e]" />
+                <div className="flex items-center gap-1.5 border-l border-[#e2c09c]/40 pl-2 shrink-0">
+                  <div className="inline-flex items-center gap-1.5 bg-white border border-[#e2c09c]/60 px-2.5 py-1.5 rounded-lg whitespace-nowrap leading-none">
+                    <User className="w-3.5 h-3.5 text-[#088c2e] shrink-0" />
                     <span className="text-xs font-semibold text-[#021217] max-w-[120px] truncate">{user.displayName}</span>
                   </div>
                   <button
                     onClick={() => signOut()}
-                    className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center p-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
                     title="Sign Out"
                   >
                     <LogOut className="w-3.5 h-3.5" />
@@ -94,9 +91,9 @@ export function PublicLayout() {
               ) : (
                 <button
                   onClick={() => signInWithGoogle()}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#f1f3d8] bg-[#021217] hover:bg-[#172a30] border border-[#e2c09c] transition-all shadow-xs cursor-pointer ml-1"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap text-[#f1f3d8] bg-[#021217] hover:bg-[#172a30] border border-[#e2c09c] transition-all shadow-xs cursor-pointer ml-1 leading-none shrink-0"
                 >
-                  <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <svg className="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                     <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
                     <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
