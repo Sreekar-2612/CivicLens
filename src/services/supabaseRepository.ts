@@ -15,8 +15,20 @@ import {
   validateProgressUpdate
 } from './projectValidation'
 
-function functionResult<T>(name: string, data: { success?: boolean; error?: string } & T, error: Error | null, key: keyof T): T[keyof T] {
-  if (error) throw new Error(`${name}: ${error.message}`)
+async function functionResult<T>(name: string, data: { success?: boolean; error?: string } & T, error: (Error & { context?: Response }) | null, key: keyof T): Promise<T[keyof T]> {
+  if (error) {
+    let message = error.message
+    if (error.context instanceof Response) {
+      try {
+        const body = await error.context.clone().json()
+        if (typeof body?.error === 'string') message = body.error
+        else if (typeof body?.message === 'string') message = body.message
+      } catch {
+        // Keep the SDK error when the response has no JSON error body.
+      }
+    }
+    throw new Error(`${name}: ${message}`)
+  }
   if (!data?.success || !data[key]) throw new Error(`${name}: ${data?.error || 'Invalid response'}`)
   return data[key]
 }
@@ -401,7 +413,7 @@ export class SupabaseDataRepository {
     }
 
     const { data: res, error } = await this.client.functions.invoke('create-project', { body: data })
-    return mapDbProjectToDomain(functionResult('create-project', res, error, 'project'))
+    return mapDbProjectToDomain(await functionResult('create-project', res, error, 'project'))
   }
 
   // -- Update Project (Edge Function: update-project) --
@@ -431,7 +443,7 @@ export class SupabaseDataRepository {
     const { data: res, error } = await this.client.functions.invoke('update-project', {
       body: { id, updates, delayReason, authorName }
     })
-    return mapDbProjectToDomain(functionResult('update-project', res, error, 'project'))
+    return mapDbProjectToDomain(await functionResult('update-project', res, error, 'project'))
   }
 
   // -- Add Progress Update (Edge Function: add-project-update) --
@@ -442,13 +454,13 @@ export class SupabaseDataRepository {
     const { data: res, error } = await this.client.functions.invoke('add-project-update', {
       body: { projectId, update }
     })
-    return mapDbUpdateToDomain(functionResult('add-project-update', res, error, 'update'))
+    return mapDbUpdateToDomain(await functionResult('add-project-update', res, error, 'update'))
   }
 
   // -- Add Grievance / Report (Edge Function: create-grievance) --
   async addReport(data: Partial<Report>): Promise<Report> {
     const { data: res, error } = await this.client.functions.invoke('create-grievance', { body: data })
-    return mapDbGrievanceToDomain(functionResult('create-grievance', res, error, 'grievance'))
+    return mapDbGrievanceToDomain(await functionResult('create-grievance', res, error, 'grievance'))
   }
 
   // -- Update Grievance (Edge Function: update-grievance-status) --
@@ -456,7 +468,7 @@ export class SupabaseDataRepository {
     const { data: res, error } = await this.client.functions.invoke('update-grievance-status', {
       body: { id, status, officerResponse }
     })
-    return mapDbGrievanceToDomain(functionResult('update-grievance-status', res, error, 'grievance'))
+    return mapDbGrievanceToDomain(await functionResult('update-grievance-status', res, error, 'grievance'))
   }
 
   // -- Resolve Clash (Edge Function: resolve-clash) --
@@ -464,7 +476,7 @@ export class SupabaseDataRepository {
     const { data: res, error } = await this.client.functions.invoke('resolve-clash', {
       body: { id, status, decisionNotes }
     })
-    return mapDbClashToDomain(functionResult('resolve-clash', res, error, 'clash'))
+    return mapDbClashToDomain(await functionResult('resolve-clash', res, error, 'clash'))
   }
 
   async getUniqueRoads(): Promise<{ road: string; count: number; activeCount: number; wards: string[] }[]> {

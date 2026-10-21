@@ -1,10 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import {
-  Shield, Users, HardHat, FileCheck, Building2, Search,
-  CheckCircle2, AlertTriangle, Layers, Filter, Check,
-  ChevronRight, RefreshCw, Database, Download, Sparkles,
-  Briefcase, ArrowRight, X, Clock, MapPin
+  Shield, Users, Search, CheckCircle2, AlertTriangle,
+  RefreshCw, Database, Download, Briefcase, ArrowRight
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { adminService, type AdminUserRosterItem } from '../services/adminService'
@@ -17,7 +15,9 @@ export function AdminPage() {
   const isAdmin = !authLoading && user?.role === 'admin'
   const identity = `${user?.id}:${user?.role}`
   const currentIdentity = useRef(identity)
-  currentIdentity.current = identity
+  useEffect(() => {
+    currentIdentity.current = identity
+  }, [identity])
   const [searchParams, setSearchParams] = useSearchParams()
   const location = useLocation()
   
@@ -68,6 +68,15 @@ export function AdminPage() {
   const [checkingDb, setCheckingDb] = useState(false)
   const [exporting, setExporting] = useState(false)
   const [exportedSuccess, setExportedSuccess] = useState(false)
+
+  const selectUserForEdit = (targetUser: AdminUserRosterItem, defaultDepartmentId = departments[0]?.id) => {
+    setSelectedUser(targetUser)
+    setEditRole(targetUser.role)
+    setEditDept(targetUser.departmentId || defaultDepartmentId || '')
+    setSelectedProjectIds(targetUser.assignments.map(a => a.project_id))
+    setSaveMessage(null)
+    setSaveError(null)
+  }
 
   const loadData = async () => {
     if (!isAdmin) return
@@ -122,15 +131,6 @@ export function AdminPage() {
       window.removeEventListener('storage', handleUpdate)
     }
   }, [isAdmin, identity])
-
-  const selectUserForEdit = (targetUser: AdminUserRosterItem, defaultDepartmentId = departments[0]?.id) => {
-    setSelectedUser(targetUser)
-    setEditRole(targetUser.role)
-    setEditDept(targetUser.departmentId || defaultDepartmentId || '')
-    setSelectedProjectIds(targetUser.assignments.map(a => a.project_id))
-    setSaveMessage(null)
-    setSaveError(null)
-  }
 
   const handleSaveAssignment = async (e: React.FormEvent) => {
     e.preventDefault()

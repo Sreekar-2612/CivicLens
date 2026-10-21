@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Outlet, Link, NavLink, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, FolderPlus, Layers, MessageSquare,
-  Shield, Menu, X, ChevronRight, ArrowLeft, Building2, Bell
+  Shield, Menu, X, ChevronRight, ArrowLeft, Building2, Bell, Sparkles
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { dataRepository } from '../../services/dataRepository'
@@ -13,6 +13,7 @@ const officerNavItems = [
   { to: '/officer/coordination', label: 'Clash Coordination', icon: Layers },
   { to: '/officer/reports', label: 'Grievance Inbox', icon: MessageSquare },
   { to: '/officer/notifications', label: 'Notifications', icon: Bell },
+  { to: '/assistant', label: 'AI Assistant', icon: Sparkles },
 ]
 
 export function OfficerLayout() {
@@ -47,13 +48,22 @@ export function OfficerLayout() {
                 </span>
               </Link>
             </div>
-            <Link
-              to="/"
-              className="flex items-center gap-1.5 text-xs font-semibold text-[#536267] hover:text-[#021217] transition-colors no-underline bg-white hover:bg-[#faf3eb] px-2.5 py-1.5 rounded-lg border border-[#e2c09c]/40"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Public Portal</span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                to="/assistant"
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#021217] bg-[#e2c09c]/30 hover:bg-[#e2c09c]/50 transition-colors no-underline px-2.5 py-1.5 rounded-lg border border-[#e2c09c]"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#088c2e]" />
+                <span className="hidden sm:inline">Ask Assistant</span>
+              </Link>
+              <Link
+                to="/"
+                className="flex items-center gap-1.5 text-xs font-semibold text-[#536267] hover:text-[#021217] transition-colors no-underline bg-white hover:bg-[#faf3eb] px-2.5 py-1.5 rounded-lg border border-[#e2c09c]/40"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Public Portal</span>
+              </Link>
+            </div>
           </div>
         </div>
       </header>

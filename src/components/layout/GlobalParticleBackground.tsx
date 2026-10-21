@@ -224,17 +224,19 @@ export function GlobalParticleBackground({
   const ptrRef = useRef({ x: -10000, y: -10000 })
   const vRef = useRef<Record<string, number | string>>({})
 
-  vRef.current = {
-    base: baseColor,
-    accent: accentColor,
-    density: Math.round(clampN(num(density, 140), 10, 400)),
-    dotSize: clampN(num(dotSize, 5), 1, 24),
-    speed: clampN(num(speed, 35), 0, 100) / 50,
-    direction: clampN(num(direction, 45), 0, 360),
-    hover: clampN(num(hover, 140), 0, 200) / 100,
-    linkDistance: clampN(num(linkDistance, 180), 0, 400),
-    linkThickness: clampN(num(linkThickness, 1.2), 0.5, 8),
-  }
+  useEffect(() => {
+    vRef.current = {
+      base: baseColor,
+      accent: accentColor,
+      density: Math.round(clampN(num(density, 140), 10, 400)),
+      dotSize: clampN(num(dotSize, 5), 1, 24),
+      speed: clampN(num(speed, 35), 0, 100) / 50,
+      direction: clampN(num(direction, 45), 0, 360),
+      hover: clampN(num(hover, 140), 0, 200) / 100,
+      linkDistance: clampN(num(linkDistance, 180), 0, 400),
+      linkThickness: clampN(num(linkThickness, 1.2), 0.5, 8),
+    }
+  }, [baseColor, accentColor, density, dotSize, speed, direction, hover, linkDistance, linkThickness])
 
   useEffect(() => {
     if (isExcluded) return

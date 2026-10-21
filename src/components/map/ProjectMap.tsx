@@ -1,10 +1,9 @@
-import { useEffect, useState, useRef } from 'react'
-import { MapContainer, TileLayer, Marker, Popup, useMap, Polyline } from 'react-leaflet'
+import { useEffect, useState } from 'react'
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import { Link } from 'react-router-dom'
 import {
-  Layers, MapPin, ExternalLink, Globe, Compass,
-  Eye, CheckCircle2, AlertTriangle, ShieldCheck
+  Layers, MapPin, ExternalLink, Globe, Compass
 } from 'lucide-react'
 import type { Project, Department, Report } from '../../types'
 import { PROJECT_STATUS_LABELS } from '../../types'

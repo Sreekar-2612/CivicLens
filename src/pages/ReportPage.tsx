@@ -97,8 +97,8 @@ export function ReportPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!isAuthenticated) {
-      alert('Authentication Required: Please sign in with your Google Account to raise an issue.')
-      signInWithGoogle()
+      setSubmitError('Authentication Required: Please sign in with your Google Account to raise an issue.')
+      void signInWithGoogle()
       return
     }
     if (!title.trim() || !description.trim()) return

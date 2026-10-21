@@ -35,7 +35,7 @@ export function WorkspaceLayout({ role }: { role: 'contractor' | 'auditor' }) {
         <div><h1 className="font-bold text-xl text-[#021217]">QuickSort · {title}</h1><p className="text-sm text-[#536267]">{user.displayName} · {departmentName || user.departmentId || 'Department not assigned'}</p>
           {user.isDemoUser && <span className="text-xs text-amber-800">Demo account · Changes stay in this browser</span>}
         </div>
-        <div className="flex gap-4 items-center text-sm"><Link to="/" className="text-[#021217] hover:text-[#11e852] font-semibold">Public portal</Link><button onClick={() => void authenticate(signOut)} className="border border-[#CBD5E1] rounded-lg px-3 py-2 hover:bg-[#FAF7F0] cursor-pointer">Sign out</button></div>
+        <div className="flex gap-4 items-center text-sm"><Link to="/assistant" className="text-[#021217] hover:text-[#088c2e] font-semibold">AI Assistant</Link><Link to="/" className="text-[#021217] hover:text-[#088c2e] font-semibold">Public portal</Link><button onClick={() => void authenticate(signOut)} className="border border-[#CBD5E1] rounded-lg px-3 py-2 hover:bg-[#FAF7F0] cursor-pointer">Sign out</button></div>
       </div>
     </header>
     {error && <p role="alert" className="max-w-6xl mx-auto p-4 text-red-700">{error}</p>}

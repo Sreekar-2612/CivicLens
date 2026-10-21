@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Search, MapPin, ArrowRight, BarChart3, FileText, Layers, TrendingUp,
-  Building2, ChevronRight, Shield, HardHat, Calendar, CheckCircle2, AlertTriangle, Eye
+  Building2, ChevronRight, Shield, HardHat, Calendar, CheckCircle2, AlertTriangle, Eye, Sparkles
 } from 'lucide-react'
 import { dataRepository } from '../services/dataRepository'
 import type { Project, SummaryStats, Department } from '../types'
@@ -28,15 +28,15 @@ export function HomePage() {
     async function load() {
       setDataLoading(true); setDataError(null)
       try {
-      const [s, p, d] = await Promise.all([
-        dataRepository.getSummaryStats(),
-        dataRepository.getProjects(),
-        dataRepository.getDepartments(),
-      ])
-      if (!active) return
-      setStats(s)
-      setDbProjects(p)
-      setDepartments(d)
+        const [s, p, d] = await Promise.all([
+          dataRepository.getSummaryStats(),
+          dataRepository.getProjects(),
+          dataRepository.getDepartments(),
+        ])
+        if (!active) return
+        setStats(s)
+        setDbProjects(p)
+        setDepartments(d)
       } catch (error) {
         if (active) {
           setStats(null); setDbProjects([]); setDepartments([])
@@ -75,7 +75,7 @@ export function HomePage() {
       {/* Clean, Spacious Hero Section */}
       <section className="relative min-h-[480px] lg:min-h-[520px] flex items-center bg-transparent text-[#021217] overflow-hidden">
         <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 pointer-events-auto w-full text-center">
-          
+
           {/* Top Brand Tag */}
           <div className="inline-flex items-center gap-2 bg-white/95 text-[#021217] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 border border-[#e2c09c] shadow-2xs backdrop-blur-xs">
             <span className="w-2 h-2 rounded-full bg-[#11e852] animate-pulse" />
@@ -112,6 +112,13 @@ export function HomePage() {
               <ArrowRight className="w-4 h-4 text-[#11e852] transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
+              to="/assistant"
+              className="text-sm py-3 px-5 bg-white/95 hover:bg-[#faf7f0] text-[#021217] border border-[#e2c09c] hover:border-[#021217] font-bold rounded-xl shadow-2xs hover:shadow-md hover:scale-[1.03] active:scale-[0.98] backdrop-blur-xs whitespace-nowrap inline-flex items-center gap-2 no-underline transition-all duration-200 cursor-pointer"
+            >
+              <Sparkles className="w-4 h-4 text-[#088c2e]" />
+              <span>Ask Assistant</span>
+            </Link>
+            <Link
               to="/report"
               className="text-sm py-3 px-6 bg-white/95 hover:bg-[#faf7f0] text-[#021217] border border-[#e2c09c] hover:border-[#021217] font-bold rounded-xl shadow-2xs hover:shadow-md hover:scale-[1.03] active:scale-[0.98] backdrop-blur-xs whitespace-nowrap inline-flex items-center gap-2 no-underline transition-all duration-200 cursor-pointer"
             >
@@ -142,13 +149,21 @@ export function HomePage() {
           </form>
 
           {/* Quick Navigation Links */}
-          <div className="flex flex-wrap items-center justify-center gap-5 mt-6 text-xs font-semibold text-[#536267]">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mt-6 text-xs font-semibold text-[#536267]">
             <Link to="/projects" className="flex items-center gap-1.5 hover:text-[#088c2e] hover:translate-x-0.5 transition-all no-underline">
               <MapPin className="w-3.5 h-3.5 text-[#021217]" /> Interactive Map
               <ChevronRight className="w-3 h-3 opacity-60" />
             </Link>
+            <Link to="/roads" className="flex items-center gap-1.5 hover:text-[#088c2e] hover:translate-x-0.5 transition-all no-underline">
+              <Layers className="w-3.5 h-3.5 text-[#021217]" /> Corridor Timelines
+              <ChevronRight className="w-3 h-3 opacity-60" />
+            </Link>
             <Link to="/scorecard" className="flex items-center gap-1.5 hover:text-[#088c2e] hover:translate-x-0.5 transition-all no-underline">
               <BarChart3 className="w-3.5 h-3.5 text-[#021217]" /> Agency Scorecards
+              <ChevronRight className="w-3 h-3 opacity-60" />
+            </Link>
+            <Link to="/assistant" className="flex items-center gap-1.5 hover:text-[#088c2e] hover:translate-x-0.5 transition-all no-underline">
+              <Sparkles className="w-3.5 h-3.5 text-[#088c2e]" /> AI Assistant
               <ChevronRight className="w-3 h-3 opacity-60" />
             </Link>
             <Link to="/reports/track" className="flex items-center gap-1.5 hover:text-[#088c2e] hover:translate-x-0.5 transition-all no-underline">
@@ -164,7 +179,7 @@ export function HomePage() {
       {stats && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-2 mb-10 relative z-10">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            
+
             {/* Active Projects */}
             <div className="bg-white/95 backdrop-blur-xs border border-[#e2c09c]/60 hover:border-[#11e852] rounded-2xl p-4 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group">
               <div className="flex items-center justify-between">

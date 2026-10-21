@@ -34,6 +34,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/projects" element={<ProjectExplorer />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/roads" element={<RoadViewPage />} />
           <Route path="/roads/:id" element={<RoadViewPage />} />
           <Route path="/scorecard" element={<ScorecardPage />} />
           <Route path="/report" element={<ReportPage />} />

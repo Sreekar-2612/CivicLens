@@ -54,6 +54,19 @@ describe('configured Supabase data routes', () => {
     await expect(dataRepository.addReport({ title: 'A report' })).rejects.toThrow('Denied')
   })
 
+  it('shows the server error for a non-2xx grievance response', async () => {
+    const context = new Response(JSON.stringify({ error: 'Title must be at least 5 characters' }), { status: 400 })
+    invoke.mockResolvedValue({ data: null, error: Object.assign(new Error('Edge Function returned a non-2xx status code'), { context }) })
+    await expect(dataRepository.addReport({ title: 'Oops' })).rejects.toThrow('Title must be at least 5 characters')
+    expect(context.bodyUsed).toBe(false)
+    expect(query).not.toHaveBeenCalled()
+  })
+
+  it('preserves the SDK error when the server response is not JSON', async () => {
+    invoke.mockResolvedValue({ data: null, error: Object.assign(new Error('Edge Function returned a non-2xx status code'), { context: new Response('Unavailable', { status: 503 }) }) })
+    await expect(dataRepository.addReport({ title: 'A report' })).rejects.toThrow('Edge Function returned a non-2xx status code')
+  })
+
   it('does not retry a rejected project update as a direct database write', async () => {
     invoke.mockResolvedValue({ data: { success: false, error: 'Access denied' }, error: null })
     const repo = new SupabaseDataRepository()

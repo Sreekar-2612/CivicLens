@@ -1,17 +1,17 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import {
-  ArrowLeft, MapPin, Calendar, Building2, User, Tag,
-  DollarSign, TrendingUp, Clock, AlertTriangle, CheckCircle2,
-  FileText, Layers, ChevronRight, ExternalLink, History, PlusCircle, X,
-  ShieldCheck, HardHat, Camera, AlertCircle, Upload
+  ArrowLeft, MapPin, Building2, User, Tag,
+  TrendingUp, Clock, AlertTriangle, CheckCircle2,
+  FileText, ChevronRight, ExternalLink, History, PlusCircle, X,
+  ShieldCheck, Camera, Upload, Sparkles
 } from 'lucide-react'
 import { format, formatDistanceToNow } from 'date-fns'
 import { dataRepository } from '../services/dataRepository'
 import { useAuth } from '../context/AuthContext'
 import { validateProgressUpdate } from '../services/projectValidation'
 import type { Project, Department, ProjectUpdate, Milestone, Report, CoordinationAlert, ProjectStatus } from '../types'
-import { PROJECT_CATEGORY_LABELS, PROJECT_STATUS_LABELS } from '../types'
+import { PROJECT_CATEGORY_LABELS } from '../types'
 import { StatusBadge, ConfidenceBadge, SeverityBadge, ReportStatusBadge } from '../components/ui/StatusBadge'
 import { LoadingState, ErrorState } from '../components/ui/SharedStates'
 import { StepAccordion } from '../components/ui/StepAccordion'
@@ -147,7 +147,6 @@ export function ProjectDetail() {
     )
   }
 
-  const endDate = project.revisedEndDate || project.originalEndDate
   const hasRevision = !!project.revisedEndDate
   const deadlineRevisions = updates.filter(u => u.type === 'deadline_revision')
 
@@ -182,8 +181,18 @@ export function ProjectDetail() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2 sm:flex-col sm:items-end">
-            <StatusBadge status={project.status} />
-            <ConfidenceBadge indicator={project.confidenceIndicator} />
+            <div className="flex items-center gap-1.5">
+              <StatusBadge status={project.status} />
+              <ConfidenceBadge indicator={project.confidenceIndicator} />
+            </div>
+            <Link
+              to="/assistant"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-[#021217] bg-[#f1f3d8] hover:bg-[#e2c09c]/40 border border-[#e2c09c] transition-colors no-underline shadow-2xs mt-1"
+              title="Ask AI Assistant questions regarding this project or corridor"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#088c2e]" />
+              <span>Ask Assistant</span>
+            </Link>
           </div>
         </div>
 
@@ -214,7 +223,16 @@ export function ProjectDetail() {
           <DetailItem
             icon={MapPin}
             label="Road Corridor"
-            value={`${project.road}, ${project.locality}`}
+            value={
+              <Link
+                to={`/roads/${encodeURIComponent(project.road)}`}
+                className="text-[#021217] hover:text-[#088c2e] font-semibold underline decoration-[#e2c09c] hover:decoration-[#088c2e] inline-flex items-center gap-1 group no-underline"
+                title="View corridor digging timeline and repeat excavation risk"
+              >
+                <span>{project.road}, {project.locality}</span>
+                <ExternalLink className="w-3 h-3 text-[#088c2e] opacity-70 group-hover:opacity-100" />
+              </Link>
+            }
           />
         </div>
       </div>
@@ -244,9 +262,8 @@ export function ProjectDetail() {
               </div>
               <div className="h-2 bg-[#E2E8F0] rounded-full overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all duration-700 ${
-                    project.status === 'delayed' ? 'bg-[#FF5A5F]' : 'bg-[#12B5A6]'
-                  }`}
+                  className={`h-full rounded-full transition-all duration-700 ${project.status === 'delayed' ? 'bg-[#FF5A5F]' : 'bg-[#12B5A6]'
+                    }`}
                   style={{ width: `${project.progressPercent}%` }}
                 />
               </div>
@@ -397,15 +414,13 @@ export function ProjectDetail() {
                   <div key={ms.id} className="flex gap-2.5">
                     {/* Timeline line */}
                     <div className="flex flex-col items-center">
-                      <div className={`w-2.5 h-2.5 rounded-full border-2 shrink-0 ${
-                        ms.status === 'completed' ? 'bg-[#12B5A6] border-[#12B5A6]' :
-                        ms.status === 'overdue' ? 'bg-[#FF5A5F] border-[#FF5A5F]' :
-                        'bg-white border-[#CBD5E1]'
-                      }`} />
-                      {index < milestones.length - 1 && (
-                        <div className={`w-0.5 flex-1 min-h-[1.5rem] ${
-                          ms.status === 'completed' ? 'bg-[#12B5A6]/40' : 'bg-[#E3EAF2]'
+                      <div className={`w-2.5 h-2.5 rounded-full border-2 shrink-0 ${ms.status === 'completed' ? 'bg-[#12B5A6] border-[#12B5A6]' :
+                          ms.status === 'overdue' ? 'bg-[#FF5A5F] border-[#FF5A5F]' :
+                            'bg-white border-[#CBD5E1]'
                         }`} />
+                      {index < milestones.length - 1 && (
+                        <div className={`w-0.5 flex-1 min-h-[1.5rem] ${ms.status === 'completed' ? 'bg-[#12B5A6]/40' : 'bg-[#E3EAF2]'
+                          }`} />
                       )}
                     </div>
                     <div className="pb-3 flex-1 min-w-0">
@@ -760,11 +775,10 @@ function DateRow({ label, date, crossed, highlight }: {
   return (
     <div className="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#F6F9FC] border border-[#E3EAF2]">
       <span className="text-xs text-[#64748B]">{label}</span>
-      <span className={`text-xs ${
-        crossed ? 'line-through text-[#94A3B8]' :
-        highlight ? highlightClasses[highlight] :
-        'text-[#1E293B] font-semibold'
-      }`}>
+      <span className={`text-xs ${crossed ? 'line-through text-[#94A3B8]' :
+          highlight ? highlightClasses[highlight] :
+            'text-[#1E293B] font-semibold'
+        }`}>
         {format(new Date(date), 'dd MMM yyyy')}
       </span>
     </div>

@@ -386,7 +386,14 @@ export function ProjectExplorer() {
                       </h2>
                       <p className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
                         <MapPin className="w-3.5 h-3.5 text-[#088c2e] shrink-0" />
-                        <span>{selectedProject.road}, {selectedProject.ward}</span>
+                        <Link
+                          to={`/roads/${encodeURIComponent(selectedProject.road)}`}
+                          className="text-[#021217] hover:text-[#088c2e] underline decoration-[#e2c09c] font-medium"
+                          title="View corridor timeline"
+                        >
+                          {selectedProject.road}
+                        </Link>
+                        <span>• {selectedProject.ward}</span>
                       </p>
                     </div>
                     <StatusBadge status={selectedProject.status} />
@@ -436,14 +443,22 @@ export function ProjectExplorer() {
                     )}
                   </div>
 
-                  {/* Primary Action Button */}
-                  <div className="pt-2">
+                  {/* Primary Action Buttons */}
+                  <div className="pt-2 flex gap-2">
                     <Link
                       to={`/projects/${selectedProject.id}`}
-                      className="w-full py-3 px-4 rounded-xl bg-[#021217] hover:bg-[#172a30] text-[#f1f3d8] hover:text-[#11e852] border border-[#e2c09c] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-sm no-underline"
+                      className="flex-1 py-3 px-4 rounded-xl bg-[#021217] hover:bg-[#172a30] text-[#f1f3d8] hover:text-[#11e852] border border-[#e2c09c] font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-sm no-underline"
                     >
                       <span>View Project Details</span>
                       <ArrowRight className="w-4 h-4 text-[#11e852]" />
+                    </Link>
+                    <Link
+                      to={`/roads/${encodeURIComponent(selectedProject.road)}`}
+                      className="py-3 px-3.5 rounded-xl bg-white hover:bg-[#FAF7F0] text-[#021217] border border-[#e2c09c] font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs no-underline"
+                      title="Inspect Corridor Excavation Timeline"
+                    >
+                      <Layers className="w-4 h-4 text-[#088c2e]" />
+                      <span className="hidden sm:inline">Corridor</span>
                     </Link>
                   </div>
                 </div>
